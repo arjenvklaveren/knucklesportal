@@ -1,0 +1,28 @@
+# Build output
+bin/
+obj/
+out/
+publish/
+
+# Visual Studio and local IDE files
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test and coverage output
+TestResults/
+coverage/
+
+# Local configuration and secrets
+appsettings.Local.json
+appsettings.*.Local.json
+
+# Runtime logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
