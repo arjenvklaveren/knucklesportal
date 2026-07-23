@@ -3,6 +3,7 @@ bin/
 obj/
 out/
 publish/
+node_modules/
 
 # Visual Studio and local IDE files
 .vs/
