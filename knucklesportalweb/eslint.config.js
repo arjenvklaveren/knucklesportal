@@ -22,6 +22,9 @@ export default defineConfig([
     rules: {
       'import-x/no-unresolved': 'error',
     },
+    settings: {
+      'import-x/extensions': ['.js', '.jsx', '.ts', '.tsx'],
+    },
     languageOptions: {
       globals: globals.browser,
     },
