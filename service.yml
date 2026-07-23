@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: knucklesportal-web
+spec:
+  selector:
+    app: knucklesportal-web
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: knucklesportal-api
+spec:
+  selector:
+    app: knucklesportal-api
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP

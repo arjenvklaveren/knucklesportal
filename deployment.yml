@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: knucklesportal-web
+  labels:
+    app: knucklesportal-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: knucklesportal-web
+  template:
+    metadata:
+      labels:
+        app: knucklesportal-web
+    spec:
+      containers:
+        - name: web
+          image: 145023129109.dkr.ecr.eu-north-1.amazonaws.com/knucklesportal:web-latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: knucklesportal-api
+  labels:
+    app: knucklesportal-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: knucklesportal-api
+  template:
+    metadata:
+      labels:
+        app: knucklesportal-api
+    spec:
+      containers:
+        - name: api
+          image: 145023129109.dkr.ecr.eu-north-1.amazonaws.com/knucklesportal:api-latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: Production

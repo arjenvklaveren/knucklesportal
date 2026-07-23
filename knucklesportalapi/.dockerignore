@@ -1,0 +1,7 @@
+bin/
+obj/
+AspireOrchestrator/bin/
+AspireOrchestrator/obj/
+.vs/
+*.user
+*.suo
