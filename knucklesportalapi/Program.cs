@@ -44,6 +44,7 @@ todosApi.MapGet("/{id}", (int id) =>
         : Results.NotFound());
 
 app.MapGet("/api/components", () => sampleComponents);
+app.MapGet("/components", () => sampleComponents);
 
 app.Run();
 

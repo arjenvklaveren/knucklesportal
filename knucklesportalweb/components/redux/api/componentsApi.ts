@@ -1,14 +1,16 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { Component } from "../../types/component";
 
+const apiBaseUrl = import.meta.env.VITE_API_URL || "/api";
+
 export const componentsApi = createApi({
   reducerPath: "componentsApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_API_URL ?? "http://localhost:5245",
+    baseUrl: apiBaseUrl,
   }),
   endpoints: (builder) => ({
     getComponents: builder.query<Component[], void>({
-      query: () => "/api/components",
+      query: () => "/components",
     }),
   }),
 });
