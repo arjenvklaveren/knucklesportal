@@ -36,14 +36,14 @@ var sampleComponents = new Component[] {
     new("desktop-card", "Desktop Card", true)
 };
 
-var todosApi = app.MapGroup("/todos");
+var todosApi = app.MapGroup("/api/todos");
 todosApi.MapGet("/", () => sampleTodos);
 todosApi.MapGet("/{id}", (int id) =>
     sampleTodos.FirstOrDefault(a => a.Id == id) is { } todo
         ? Results.Ok(todo)
         : Results.NotFound());
 
-app.MapGet("/components", () => sampleComponents);
+app.MapGet("/api/components", () => sampleComponents);
 
 app.Run();
 

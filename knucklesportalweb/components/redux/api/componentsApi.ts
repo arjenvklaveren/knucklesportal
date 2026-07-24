@@ -8,7 +8,7 @@ export const componentsApi = createApi({
   }),
   endpoints: (builder) => ({
     getComponents: builder.query<Component[], void>({
-      query: () => "/components",
+      query: () => "/api/components",
     }),
   }),
 });
