@@ -19,4 +19,5 @@ ENV ASPNETCORE_HTTP_PORTS=8080
 EXPOSE 8080
 
 COPY --from=build /app/publish .
+COPY global-bundle.pem ./global-bundle.pem
 ENTRYPOINT ["dotnet", "knucklesportalapi.dll"]

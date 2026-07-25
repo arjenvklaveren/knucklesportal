@@ -58,6 +58,13 @@ jobs:
             --name knucklesportal \
             --region $AWS_REGION
 
+      - name: Sync database secret
+        run: |
+          kubectl create secret generic knucklesportal-db \
+            --from-literal=connection-string="${{ secrets.DB_CONNECTION_STRING }}" \
+            --dry-run=client \
+            -o yaml | kubectl apply -f -
+
       - name: Deploy to EKS
         run: |
           kubectl apply -f deployment.yml
