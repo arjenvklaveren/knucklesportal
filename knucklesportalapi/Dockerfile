@@ -1,11 +1,11 @@
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /src
 
-COPY ["knucklesportalapi.csproj", "."]
-RUN dotnet restore "knucklesportalapi.csproj"
+COPY ["KnucklesPortalApi.Main/knucklesportalapi.csproj", "KnucklesPortalApi.Main/"]
+RUN dotnet restore "KnucklesPortalApi.Main/knucklesportalapi.csproj"
 
 COPY . .
-RUN dotnet publish "knucklesportalapi.csproj" \
+RUN dotnet publish "KnucklesPortalApi.Main/knucklesportalapi.csproj" \
     --configuration Release \
     --output /app/publish \
     --no-restore \
@@ -19,5 +19,5 @@ ENV ASPNETCORE_HTTP_PORTS=8080
 EXPOSE 8080
 
 COPY --from=build /app/publish .
-COPY global-bundle.pem ./global-bundle.pem
+COPY --from=build /src/KnucklesPortalApi.Main/global-bundle.pem ./global-bundle.pem
 ENTRYPOINT ["dotnet", "knucklesportalapi.dll"]

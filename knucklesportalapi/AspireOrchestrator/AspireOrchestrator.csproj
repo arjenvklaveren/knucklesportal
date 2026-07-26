@@ -12,7 +12,7 @@
 
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" Version="9.5.2" />
-    <ProjectReference Include="..\knucklesportalapi.csproj" />
+    <ProjectReference Include="..\KnucklesPortalApi.Main\knucklesportalapi.csproj" />
   </ItemGroup>
 
 </Project>
