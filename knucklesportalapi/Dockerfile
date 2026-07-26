@@ -2,6 +2,8 @@ FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /src
 
 COPY ["KnucklesPortalApi.Main/knucklesportalapi.csproj", "KnucklesPortalApi.Main/"]
+COPY ["KnucklesPortalApi.Core/KnucklesPortalApi.Core.csproj", "KnucklesPortalApi.Core/"]
+COPY ["KnucklesPortalApi.Infrastructure/KnucklesPortalApi.Infrastructure.csproj", "KnucklesPortalApi.Infrastructure/"]
 RUN dotnet restore "KnucklesPortalApi.Main/knucklesportalapi.csproj"
 
 COPY . .

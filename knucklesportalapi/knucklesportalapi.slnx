@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="KnucklesPortalApi.Core/KnucklesPortalApi.Core.csproj" />
+  <Project Path="KnucklesPortalApi.Infrastructure/KnucklesPortalApi.Infrastructure.csproj" />
   <Project Path="KnucklesPortalApi.Main/knucklesportalapi.csproj" />
 </Solution>
