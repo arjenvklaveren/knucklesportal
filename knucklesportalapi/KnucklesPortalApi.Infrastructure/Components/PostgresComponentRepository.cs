@@ -1,3 +1,4 @@
+using Dapper;
 using KnucklesPortalApi.Core.Components;
 using Npgsql;
 
@@ -7,23 +8,13 @@ public sealed class PostgresComponentRepository(NpgsqlDataSource dataSource) : I
 {
   public async Task<IReadOnlyList<Component>> GetComponentsAsync(CancellationToken cancellationToken = default)
   {
-    var components = new List<Component>();
-
-    await using var command = dataSource.CreateCommand("""
-        SELECT id, name, is_important
+    await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
+    var components = await connection.QueryAsync<Component>(new CommandDefinition("""
+        SELECT id AS Id, name AS Name, is_important AS IsImportant
         FROM knucklesportal.components
         ORDER BY id;
-        """);
-    await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        """, cancellationToken: cancellationToken));
 
-    while (await reader.ReadAsync(cancellationToken))
-    {
-      components.Add(new Component(
-          reader.GetString(0),
-          reader.GetString(1),
-          reader.GetBoolean(2)));
-    }
-
-    return components;
+    return components.AsList();
   }
 }
