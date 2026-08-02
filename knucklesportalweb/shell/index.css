@@ -1,1 +1,17 @@
 @import "tailwindcss";
+@import "@justeattakeaway/pie-css";
+
+@font-face {
+  font-family: "JetSansDigital";
+  src: url("../misc/fonts/SansFontRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--dt-font-family-primary), var(--dt-font-family-secondary), sans-serif;
+  }
+}

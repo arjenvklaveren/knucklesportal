@@ -29,6 +29,18 @@ export function AppSidebar() {
         >
           Components
         </NavLink>
+        <NavLink
+          to="/experimental"
+          className={({ isActive }) =>
+            `block rounded-md px-3 py-2 text-sm transition-colors ${
+              isActive
+                ? "bg-slate-700 text-white"
+                : "text-slate-300 hover:bg-slate-800 hover:text-white"
+            }`
+          }
+        >
+          Experimental
+        </NavLink>
       </nav>
     </aside>
   );

@@ -10,6 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@justeattakeaway/pie-css": "^1.3.2",
+    "@justeattakeaway/pie-icons": "^5.30.1",
+    "@justeattakeaway/pie-icons-react": "^5.20.2",
+    "@justeattakeaway/pie-webc": "^0.11.4",
+    "@lit/react": "^1.0.8",
     "@reduxjs/toolkit": "^2.12.0",
     "@tailwindcss/vite": "^4.3.3",
     "react": "^19.2.7",

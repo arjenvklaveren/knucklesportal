@@ -24,5 +24,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["components", "shell", "shared"]
+  "include": ["components", "dashboard", "shell", "shared", "experimental/components/DashboardSearchBar.jsx"]
 }

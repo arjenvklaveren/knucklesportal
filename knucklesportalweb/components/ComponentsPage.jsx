@@ -1,6 +1,6 @@
 import { useGetComponentsQuery } from "./redux/api/componentsApi.ts";
 
-export function Components() {
+export function ComponentsPage() {
   const { data: components = [], error, isLoading } = useGetComponentsQuery();
 
   if (isLoading) {

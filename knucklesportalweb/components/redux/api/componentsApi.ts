@@ -1,6 +1,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import type { Component } from "../../types/component";
-import { apiBaseQuery } from "./baseApi";
+import { apiBaseQuery } from "./baseApi.ts";
 
 export const componentsApi = createApi({
   reducerPath: "componentsApi",
