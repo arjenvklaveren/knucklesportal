@@ -1,6 +1,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { apiBaseQuery } from "../../../shared/misc/baseApi.ts";
-import type { Skill } from "../../types/Skill.ts";
+import type { Skill } from "../../types/skill.ts";
 
 export const skillsApi = createApi({
   reducerPath: "skillsApi",
