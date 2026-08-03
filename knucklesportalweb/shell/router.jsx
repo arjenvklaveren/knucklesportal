@@ -2,7 +2,7 @@ import { createBrowserRouter, Navigate } from "react-router";
 import App from "./App.tsx";
 import { ComponentsPage } from "../components/ComponentsPage.jsx";
 import { DashboardPage } from "../dashboard/DashboardPage.jsx";
-import { ExperimentalPage } from "../experimental/ExperimentalPage.jsx";
+import { ExperimentalPage } from "../experimental/ExperimentalPage.tsx";
 import { SkillsPage } from "../skills/SkillsPage.tsx";
 
 export const router = createBrowserRouter([
