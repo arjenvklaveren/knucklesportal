@@ -1,5 +1,7 @@
 using KnucklesPortalApi.Core.Components;
+using KnucklesPortalApi.Core.Skills.Interfaces;
 using KnucklesPortalApi.Infrastructure.Components;
+using KnucklesPortalApi.Infrastructure.Skills;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -10,11 +12,8 @@ public static class InfrastructureDI
 {
   public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
   {
-    var connectionString = configuration.GetConnectionString("DefaultConnection")
-        ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is not configured.");
-
-    services.AddSingleton(_ => NpgsqlDataSource.Create(connectionString));
-    services.AddScoped<IComponentRepository, PostgresComponentRepository>();
+    services.AddScoped<IComponentRepository, ComponentRepository>();
+    services.AddScoped<ISkillsRepository, SkillsRepository>();
 
     return services;
   }

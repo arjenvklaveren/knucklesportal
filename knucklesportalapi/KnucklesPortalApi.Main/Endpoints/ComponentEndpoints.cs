@@ -2,7 +2,7 @@ using KnucklesPortalApi.Core.Components;
 
 namespace KnucklesPortalApi.Main.Endpoints;
 
-public sealed class ComponentEndpoints : IEndpoint
+public class ComponentEndpoints : IEndpoint
 {
   public void MapEndpoints(IEndpointRouteBuilder endpoints)
   {

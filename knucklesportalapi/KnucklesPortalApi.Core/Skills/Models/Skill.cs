@@ -1,0 +1,10 @@
+namespace KnucklesPortalApi.Core.Skills.Models;
+
+public class Skill
+{
+  public required string Id { get; set; }
+  public required string Name { get; set; }
+  public required string Source { get; set; }
+  public required string Description { get; set; }
+  public required string Owner { get; set; }
+}

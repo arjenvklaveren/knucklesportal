@@ -20,6 +20,7 @@ public static class ServicesExtensions
   private static IServiceCollection AddEndpoints(this IServiceCollection services)
   {
     services.AddSingleton<IEndpoint, ComponentEndpoints>();
+    services.AddSingleton<IEndpoint, SkillsEndpoints>();
 
     return services;
   }

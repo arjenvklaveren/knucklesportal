@@ -4,7 +4,7 @@ using Npgsql;
 
 namespace KnucklesPortalApi.Infrastructure.Components;
 
-public sealed class PostgresComponentRepository(NpgsqlDataSource dataSource) : IComponentRepository
+public sealed class ComponentRepository(NpgsqlDataSource dataSource) : IComponentRepository
 {
   public async Task<IReadOnlyList<Component>> GetComponentsAsync(CancellationToken cancellationToken = default)
   {

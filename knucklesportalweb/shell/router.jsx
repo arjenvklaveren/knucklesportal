@@ -3,6 +3,7 @@ import App from "./App.tsx";
 import { ComponentsPage } from "../components/ComponentsPage.jsx";
 import { DashboardPage } from "../dashboard/DashboardPage.jsx";
 import { ExperimentalPage } from "../experimental/ExperimentalPage.jsx";
+import { SkillsPage } from "../skills/SkillsPage.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -24,6 +25,10 @@ export const router = createBrowserRouter([
       {
         path: "experimental",
         element: <ExperimentalPage />,
+      },
+      {
+        path: "skills",
+        element: <SkillsPage />,
       },
     ],
   },
