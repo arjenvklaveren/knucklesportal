@@ -21,7 +21,7 @@ builder.Services.Configure<RouteOptions>(options =>
     options.SetParameterPolicy<RegexInlineRouteConstraint>("regex"));
 
 var connectionString = builder.Configuration.GetConnectionString("PORTALDB_CONNECTION_STRING")
-    ?? throw new InvalidOperationException("ConnectionStrings:PortalDatabase is not configured.");
+    ?? throw new InvalidOperationException("ConnectionStrings:PORTALDB_CONNECTION_STRING is not configured.");
 
 DatabaseMigrationsRunner.Run();
 

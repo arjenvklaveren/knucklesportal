@@ -25,12 +25,12 @@ Knuckles Portal is a full-stack web application with a React/Vite frontend and a
 
 ## Configuration
 
-The API requires `PORTALDB_CONNECTION_STRING`. The application runs DbUp migrations automatically at API startup using SQL scripts embedded from `KnucklesPortalApi.Main/Migrations`.
+The API requires `ConnectionStrings:PORTALDB_CONNECTION_STRING`. The application runs DbUp migrations automatically at API startup using SQL scripts embedded from `KnucklesPortalApi.Main/Migrations`.
 
 For local development, configure the connection string with .NET user secrets:
 
 ```powershell
-dotnet user-secrets set "PORTALDB_CONNECTION_STRING" "Host=localhost;Port=5432;Database=knucklesportal;Username=postgres;Password=postgres" --project knucklesportalapi/KnucklesPortalApi.Main/knucklesportalapi.csproj
+dotnet user-secrets set "ConnectionStrings:PORTALDB_CONNECTION_STRING" "Host=localhost;Port=5432;Database=knucklesportal;Username=postgres;Password=postgres" --project knucklesportalapi/KnucklesPortalApi.Main/knucklesportalapi.csproj
 ```
 
 The frontend uses `VITE_API_URL` when it needs to call an API on a different origin. If this variable is not set, API calls default to `/api`.
