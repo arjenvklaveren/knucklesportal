@@ -19,7 +19,7 @@ public static class DatabaseMigrationsRunner
 
   private static void RunPortalDatabaseMigrations(IConfiguration configuration)
   {
-    var connectionString = configuration.GetConnectionString("PortalDatabase")
+    var connectionString = configuration.GetConnectionString("PORTALDB_CONNECTION_STRING")
       ?? throw new InvalidOperationException("ConnectionStrings:PortalDatabase is not configured.");
 
     using var serviceProvider = new ServiceCollection()

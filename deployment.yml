@@ -46,7 +46,7 @@ spec:
           env:
             - name: ASPNETCORE_ENVIRONMENT
               value: Production
-            - name: ConnectionStrings__DefaultConnection
+            - name: PORTALDB_CONNECTION_STRING
               valueFrom:
                 secretKeyRef:
                   name: knucklesportal-db
