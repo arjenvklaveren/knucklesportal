@@ -1,10 +1,9 @@
-using System.Reflection;
 using System.Text.Json.Serialization;
-using DbUp;
 using KnucklesPortalApi.Core.Components;
 using KnucklesPortalApi.Core.Skills.Models;
 using KnucklesPortalApi.Main.Endpoints;
 using KnucklesPortalApi.Main.Extensions;
+using KnucklesPortalApi.Migrations;
 using Microsoft.AspNetCore.Routing.Constraints;
 using Npgsql;
 
@@ -21,10 +20,10 @@ builder.Services.AddCors(options =>
 builder.Services.Configure<RouteOptions>(options =>
     options.SetParameterPolicy<RegexInlineRouteConstraint>("regex"));
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is not configured.");
+var connectionString = builder.Configuration.GetConnectionString("PortalDatabase")
+    ?? throw new InvalidOperationException("ConnectionStrings:PortalDatabase is not configured.");
 
-RunDatabaseMigrations(connectionString);
+DatabaseMigrationsRunner.Run();
 
 builder.Services.AddSingleton(_ => NpgsqlDataSource.Create(connectionString));
 
@@ -39,21 +38,6 @@ app.UseCors();
 app.MapKnucklesPortalEndpoints();
 
 app.Run();
-
-static void RunDatabaseMigrations(string connectionString)
-{
-  var upgrader = DeployChanges.To
-    .PostgresqlDatabase(connectionString)
-    .WithScriptsEmbeddedInAssembly(Assembly.GetExecutingAssembly())
-    .LogToConsole()
-    .Build();
-
-  var result = upgrader.PerformUpgrade();
-  if (!result.Successful)
-  {
-    throw new InvalidOperationException("Database migration failed.", result.Error);
-  }
-}
 
 [JsonSerializable(typeof(IReadOnlyList<Component>))]
 [JsonSerializable(typeof(IReadOnlyList<Skill>))]
