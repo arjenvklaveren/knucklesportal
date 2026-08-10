@@ -1,3 +1,13 @@
+using FluentMigrator;
+
+namespace KnucklesPortalApi.Migrations.PostgreSQL.PortalDatabase;
+
+[Migration(1)]
+public sealed class CreateComponents : ForwardOnlyMigration
+{
+  public override void Up()
+  {
+    Execute.Sql("""
 CREATE SCHEMA IF NOT EXISTS knucklesportal;
 
 CREATE TABLE IF NOT EXISTS knucklesportal.components (
@@ -14,3 +24,6 @@ VALUES
     ('plantation', 'Plantation', false),
     ('desktop-card', 'Desktop Card', true)
 ON CONFLICT (id) DO NOTHING;
+""");
+  }
+}
