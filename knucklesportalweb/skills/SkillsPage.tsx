@@ -9,12 +9,7 @@ export function SkillsPage() {
   }
 
   if (error) {
-    return (
-      <div className="p-8 text-red-600">
-        <p>Unable to load skills.</p>
-        <p className="mt-2 text-sm">{getErrorMessage(error)}</p>
-      </div>
-    );
+    return <p className="p-8 text-red-600">Unable to load skills.</p>;
   }
 
   return (
@@ -50,34 +45,4 @@ export function SkillsPage() {
       </div>
     </div>
   );
-}
-
-function getErrorMessage(error: unknown) {
-  if (typeof error === "object" && error !== null) {
-    if ("data" in error) {
-      return formatErrorValue(error.data);
-    }
-
-    if ("message" in error) {
-      return formatErrorValue(error.message);
-    }
-
-    if ("error" in error) {
-      return formatErrorValue(error.error);
-    }
-  }
-
-  return formatErrorValue(error);
-}
-
-function formatErrorValue(value: unknown) {
-  if (typeof value === "string") {
-    return value;
-  }
-
-  if (value === undefined || value === null) {
-    return "No error details were returned.";
-  }
-
-  return JSON.stringify(value);
 }
