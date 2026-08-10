@@ -10,7 +10,7 @@ public sealed class ComponentRepository(NpgsqlDataSource dataSource) : IComponen
   {
     await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
     var components = await connection.QueryAsync<Component>(new CommandDefinition("""
-        SELECT id AS Id, name AS Name, is_important AS IsImportant
+        SELECT id AS Id, name AS Name, is_important AS IsImportant, created_date AS CreatedDate
         FROM knucklesportal.components
         ORDER BY id;
         """, cancellationToken: cancellationToken));

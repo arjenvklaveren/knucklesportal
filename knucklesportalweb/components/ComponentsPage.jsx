@@ -22,6 +22,9 @@ export function ComponentsPage() {
           >
             <h2 className="font-medium text-slate-900">{component.name}</h2>
             <p className="mt-2 text-sm text-slate-500">ID: {component.id}</p>
+            <p className="mt-2 text-sm text-slate-500">
+              Created: {component.createdDate.slice(0, 10)}
+            </p>
             <p className="mt-3 text-sm text-slate-700">
               {component.isImportant ? "Important" : "Optional"}
             </p>
