@@ -16,7 +16,6 @@
   <ItemGroup>
     <ProjectReference Include="..\KnucklesPortalApi.Core\KnucklesPortalApi.Core.csproj" />
     <ProjectReference Include="..\KnucklesPortalApi.Infrastructure\KnucklesPortalApi.Infrastructure.csproj" />
-    <ProjectReference Include="..\KnucklesPortalApi.Migrations\KnucklesPortalApi.Migrations.csproj" />
   </ItemGroup>
 
 </Project>

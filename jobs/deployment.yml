@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: 145023129109.dkr.ecr.eu-north-1.amazonaws.com/knucklesportal:web-latest
+          image: knucklesportal-web:local
           imagePullPolicy: Always
           ports:
             - containerPort: 80
@@ -39,7 +39,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: 145023129109.dkr.ecr.eu-north-1.amazonaws.com/knucklesportal:api-latest
+          image: knucklesportal-api:local
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
