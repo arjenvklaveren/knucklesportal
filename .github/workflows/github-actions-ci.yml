@@ -65,13 +65,17 @@ jobs:
             --dry-run=client \
             -o yaml | kubectl apply -f -
 
+      - name: Run database migrations
+        run: |
+          kubectl delete job knucklesportal-api-migrations --ignore-not-found --wait=true
+          kubectl set image -f jobs/migration-job.yml migrations=$API_IMAGE --local -o yaml | kubectl apply -f -
+          kubectl wait --for=condition=complete job/knucklesportal-api-migrations --timeout=180s || \
+            (kubectl logs job/knucklesportal-api-migrations && exit 1)
+
       - name: Deploy to EKS
         run: |
-          kubectl apply -f deployment.yml
-          kubectl apply -f service.yml
-
-          kubectl set image deployment/knucklesportal-web web=$WEB_IMAGE
-          kubectl set image deployment/knucklesportal-api api=$API_IMAGE
+          kubectl set image -f jobs/deployment.yml web=$WEB_IMAGE api=$API_IMAGE --local -o yaml | kubectl apply -f -
+          kubectl apply -f jobs/service.yml
 
           kubectl rollout status deployment/knucklesportal-web
           kubectl rollout status deployment/knucklesportal-api

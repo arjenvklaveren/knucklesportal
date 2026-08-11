@@ -7,13 +7,13 @@ Knuckles Portal is a full-stack web application with a React/Vite frontend and a
 | Path | Description |
 | --- | --- |
 | `knucklesportalweb/` | React 19, TypeScript, Vite, Tailwind CSS, PIE component library frontend. |
-| `knucklesportalapi/KnucklesPortalApi.Main/` | ASP.NET Core minimal API entry point, endpoint registration, Swagger, CORS, and embedded DbUp migrations. |
+| `knucklesportalapi/KnucklesPortalApi.Main/` | ASP.NET Core minimal API entry point, endpoint registration, Swagger, and CORS. |
 | `knucklesportalapi/KnucklesPortalApi.Core/` | Domain models, interfaces, and application services. |
 | `knucklesportalapi/KnucklesPortalApi.Infrastructure/` | PostgreSQL data access using Dapper and Npgsql. |
 | `knucklesportalapi/KnucklesPortalApi.Tests/` | xUnit unit tests for API services. |
 | `knucklesportalapi/AspireOrchestrator/` | .NET Aspire app host for running the API and frontend together locally. |
 | `.github/workflows/github-actions-ci.yml` | CI/CD workflow that builds Docker images, pushes them to ECR, and deploys to EKS. |
-| `deployment.yml`, `service.yml` | Kubernetes manifests for the web and API services. |
+| `jobs/` | Kubernetes manifests for the web/API services. |
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ Knuckles Portal is a full-stack web application with a React/Vite frontend and a
 
 ## Configuration
 
-The API requires `ConnectionStrings:PORTALDB_CONNECTION_STRING`. The application runs DbUp migrations automatically at API startup using SQL scripts embedded from `KnucklesPortalApi.Main/Migrations`.
+The API requires `ConnectionStrings:PORTALDB_CONNECTION_STRING`. Database migrations are applied by the separate `KnucklesPortalApi.Migrations` executable, not by API startup.
 
 For local development, configure the connection string with .NET user secrets:
 
@@ -46,6 +46,7 @@ VITE_API_URL=http://localhost:8080
 ### Option 1: Run With Aspire
 
 The Aspire app host starts the API and the Vite dev server together, and passes the API URL to the frontend.
+It also runs the migrations project first and waits for it to complete before starting the API.
 
 ```powershell
 dotnet run --project knucklesportalapi/AspireOrchestrator/AspireOrchestrator.csproj
@@ -126,8 +127,18 @@ The GitHub Actions workflow deploys on pushes to `main` and through manual `work
 1. Builds the frontend and API Docker images.
 2. Pushes both images to Amazon ECR.
 3. Syncs the PostgreSQL connection string into the `knucklesportal-db` Kubernetes secret.
-4. Applies `deployment.yml` and `service.yml` to the EKS cluster.
-5. Updates the image tags on the Kubernetes deployments.
+4. Runs `jobs/migration-job.yml` as a separate pod with the newly built API image tag injected by `kubectl set image --local`.
+5. Waits for the migration job to complete successfully.
+6. Applies `jobs/deployment.yml` with the newly built image tags injected by `kubectl set image --local`.
+7. Applies `jobs/service.yml` to the EKS cluster.
+
+Run migrations manually before deploying API pods, replacing `<api-image>` with the API image being deployed:
+
+```powershell
+kubectl delete job knucklesportal-api-migrations --ignore-not-found --wait=true
+kubectl set image -f jobs/migration-job.yml migrations=<api-image> --local -o yaml | kubectl apply -f -
+kubectl wait --for=condition=complete job/knucklesportal-api-migrations --timeout=180s
+```
 
 Required repository secrets:
 
@@ -135,10 +146,10 @@ Required repository secrets:
 | --- | --- |
 | `AWS_ACCESS_KEY_ID` | AWS access key used by the deployment workflow. |
 | `AWS_SECRET_ACCESS_KEY_ID` | AWS secret access key used by the deployment workflow. |
-| `DB_CONNECTION_STRING` | Production PostgreSQL connection string. |
+| `PORTALDB_CONNECTION_STRING` | Production PostgreSQL connection string. |
 
 ## Notes
 
 - The API currently targets `.NET 9` and uses ASP.NET Core minimal APIs.
-- Database migrations run at API startup, so the configured database user must be able to apply schema changes.
+- Database migrations run through the separate migrations executable in a Kubernetes Job before API deployment, so the configured database user must be able to apply schema changes.
 - The frontend has a more specific README at `knucklesportalweb/README.md`, but this root README is the repository-level entry point.

@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: knucklesportal-api-migrations
+  labels:
+    app: knucklesportal-api-migrations
+spec:
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 300
+  template:
+    metadata:
+      labels:
+        app: knucklesportal-api-migrations
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrations
+          image: knucklesportal-api:local
+          imagePullPolicy: Always
+          command: ["dotnet", "migrations/KnucklesPortalApi.Migrations.dll"]
+          env:
+            - name: ConnectionStrings__PORTALDB_CONNECTION_STRING
+              valueFrom:
+                secretKeyRef:
+                  name: knucklesportal-db
+                  key: connection-string

@@ -1,6 +1,9 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-var api = builder.AddProject<Projects.knucklesportalapi>("api");
+var migrations = builder.AddProject<Projects.KnucklesPortalApi_Migrations>("migrations");
+
+var api = builder.AddProject<Projects.knucklesportalapi>("api")
+    .WaitForCompletion(migrations);
 
 builder.AddExecutable("web", "npm", "..\\..\\knucklesportalweb")
     .WithArgs("run", "dev", "--", "--host", "0.0.0.0")

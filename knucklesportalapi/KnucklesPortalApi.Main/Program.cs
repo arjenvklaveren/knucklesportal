@@ -3,7 +3,6 @@ using KnucklesPortalApi.Core.Components;
 using KnucklesPortalApi.Core.Skills.Models;
 using KnucklesPortalApi.Main.Endpoints;
 using KnucklesPortalApi.Main.Extensions;
-using KnucklesPortalApi.Migrations;
 using Microsoft.AspNetCore.Routing.Constraints;
 using Npgsql;
 
@@ -22,8 +21,6 @@ builder.Services.Configure<RouteOptions>(options =>
 
 var connectionString = builder.Configuration.GetConnectionString("PORTALDB_CONNECTION_STRING")
     ?? throw new InvalidOperationException("ConnectionStrings:PORTALDB_CONNECTION_STRING is not configured.");
-
-DatabaseMigrationsRunner.Run();
 
 builder.Services.AddSingleton(_ => NpgsqlDataSource.Create(connectionString));
 
